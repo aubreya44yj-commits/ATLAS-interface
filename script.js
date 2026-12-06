@@ -1,5 +1,4 @@
-function updateClock() {
-  const now = new Date();
+ const now = new Date();
 
   const time = now.toLocaleTimeString("en-US", {
     hour12: false
@@ -8,5 +7,15 @@ function updateClock() {
   document.getElementById("clock").textContent = time;
 }
 
+function setStatus(status) {
+  const statusElement = document.getElementById("status");
+
+  statusElement.textContent = "SYSTEM " + status.toUpperCase();
+  statusElement.className = status.toLowerCase();
+}
+
 updateClock();
 setInterval(updateClock, 1000);
+
+// Default state
+setStatus("STANDBY");

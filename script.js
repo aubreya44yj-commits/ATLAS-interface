@@ -21,4 +21,4 @@ updateClock();
 setInterval(updateClock, 1000);
 
 // Default state
-setStatus("LISTENING");
+setStatus("STANDBY");

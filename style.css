@@ -1,3 +1,4 @@
+
 * {
   box-sizing: border-box;
 }
@@ -115,6 +116,29 @@ p {
   letter-spacing: 4px;
   color: #36e6ff;
   text-shadow: 0 0 10px #00cfff;
+  transition: all 0.4s ease;
+}
+
+/* ATLAS SYSTEM STATES */
+
+#status.standby {
+  color: #36e6ff;
+  text-shadow: 0 0 10px #00cfff;
+}
+
+#status.listening {
+  color: #00ff99;
+  text-shadow: 0 0 15px #00ff99;
+}
+
+#status.thinking {
+  color: #ffcc55;
+  text-shadow: 0 0 15px #ffcc55;
+}
+
+#status.speaking {
+  color: #4d8dff;
+  text-shadow: 0 0 15px #4d8dff;
 }
 
 footer {

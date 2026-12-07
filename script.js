@@ -44,10 +44,43 @@ if (SpeechRecognition) {
     recognition.start();
   });
 
-  recognition.onresult = (event) => {
-    const spokenText = event.results[0][0].transcript;
-    transcript.textContent = "YOU: " + spokenText;
-  };
+  recognition.onresult = async (event) => {
+  const spokenText = event.results[0][0].transcript;
+
+  transcript.textContent = "YOU: " + spokenText;
+
+  setStatus("THINKING");
+  activateButton.textContent = "ATLAS THINKING...";
+
+  try {
+    const response = await fetch(
+      "https://atlas-brain.aubreya44yj.workers.dev",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          message: spokenText
+        })
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Connection failed");
+    }
+
+    transcript.textContent = "ATLAS: " + data.reply;
+
+  } catch (error) {
+    transcript.textContent = "ATLAS ERROR: " + error.message;
+  }
+
+  setStatus("STANDBY");
+  activateButton.textContent = "INITIALIZE ATLAS";
+};
 
   recognition.onend = () => {
     setStatus("STANDBY");

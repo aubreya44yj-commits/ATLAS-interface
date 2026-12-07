@@ -12,6 +12,7 @@ function updateClock() {
 function setStatus(status) {
   const statusElement = document.getElementById("status");
   const waveform = document.getElementById("waveform");
+  const voiceStatus = document.getElementById("voice-status");
 
   statusElement.textContent = "SYSTEM " + status.toUpperCase();
   statusElement.className = status.toLowerCase();
@@ -19,6 +20,8 @@ function setStatus(status) {
   document.querySelector(".core").className = "core " + status.toLowerCase();
 
   waveform.className = "waveform " + status.toLowerCase();
+  voiceStatus.textContent =
+  status.toLowerCase() === "listening" ? "LISTENING" : "STANDBY";
 }
 
 updateClock();

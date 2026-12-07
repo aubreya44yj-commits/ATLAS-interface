@@ -45,20 +45,47 @@ if (SpeechRecognition) {
   const recognition = new SpeechRecognition();
 
   recognition.lang = "en-US";
-  recognition.continuous = false;
-  recognition.interimResults = false;
+recognition.continuous = true;
+recognition.interimResults = false;
+
+let atlasAwake = false;
+let isProcessing = false;
+let manuallyStopped = false;
 
   activateButton.addEventListener("click", () => {
-    transcript.textContent = "VOICE INPUT: LISTENING...";
-    activateButton.textContent = "LISTENING...";
-    setStatus("LISTENING");
-    recognition.start();
-  });
+  manuallyStopped = false;
+  atlasAwake = false;
+
+  transcript.textContent = 'ATLAS: AWAITING "HEY ATLAS"...';
+  activateButton.textContent = "ATLAS ACTIVE";
+  setStatus("STANDBY");
+
+  recognition.start();
+});
 
   recognition.onresult = async (event) => {
-    const spokenText = event.results[0][0].transcript;
+    const spokenText =
+      event.results[event.results.length - 1][0].transcript.trim();
+
+    if (!atlasAwake) {
+      if (spokenText.toLowerCase().includes("hey atlas")) {
+        atlasAwake = true;
+        transcript.textContent = "ATLAS: I'M LISTENING.";
+        setStatus("LISTENING");
+      }
+      return;
+    }
+
+    if (spokenText.toLowerCase().includes("stand down")) {
+      atlasAwake = false;
+      transcript.textContent = 'ATLAS: STANDING BY. SAY "HEY ATLAS" TO REACTIVATE.';
+      setStatus("STANDBY");
+      return;
+    }
 
     transcript.textContent = "YOU: " + spokenText;
+    isProcessing = true;
+    recognition.stop();
 
     setStatus("THINKING");
     activateButton.textContent = "ATLAS THINKING...";
@@ -131,26 +158,42 @@ if (conversationHistory.length > 10) {
       const audio = new Audio(audioUrl);
 
       audio.onended = () => {
-        URL.revokeObjectURL(audioUrl);
-        setStatus("STANDBY");
-        activateButton.textContent = "INITIALIZE ATLAS";
-      };
+  URL.revokeObjectURL(audioUrl);
+
+  isProcessing = false;
+  setStatus("LISTENING");
+  activateButton.textContent = "ATLAS ACTIVE";
+};
 
       await audio.play();
 
     } catch (error) {
-      transcript.textContent = "ATLAS ERROR: " + error.message;
-      setStatus("STANDBY");
-      activateButton.textContent = "INITIALIZE ATLAS";
-    }
+  transcript.textContent = "ATLAS ERROR: " + error.message;
+
+  isProcessing = false;
+  setStatus("STANDBY");
+  activateButton.textContent = "ATLAS ACTIVE";
+
+  try {
+    recognition.start();
+  } catch (restartError) {
+    console.log("ATLAS microphone restart pending.");
+  }
+}
   };
 
-  recognition.onend = () => {
-    if (document.getElementById("status").className === "listening") {
-      setStatus("STANDBY");
-      activateButton.textContent = "INITIALIZE ATLAS";
-    }
-  };
+ recognition.onend = () => {
+  if (!manuallyStopped && !isProcessing) {
+    setTimeout(() => {
+      try {
+        recognition.start();
+        setStatus(atlasAwake ? "LISTENING" : "STANDBY");
+      } catch (error) {
+        console.log("ATLAS microphone restart pending.");
+      }
+    }, 500);
+  }
+};
 
   recognition.onerror = (event) => {
     transcript.textContent = "VOICE ERROR: " + event.error;

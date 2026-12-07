@@ -11,11 +11,14 @@ function updateClock() {
 
 function setStatus(status) {
   const statusElement = document.getElementById("status");
+  const waveform = document.getElementById("waveform");
 
   statusElement.textContent = "SYSTEM " + status.toUpperCase();
   statusElement.className = status.toLowerCase();
 
   document.querySelector(".core").className = "core " + status.toLowerCase();
+
+  waveform.className = "waveform " + status.toLowerCase();
 }
 
 updateClock();

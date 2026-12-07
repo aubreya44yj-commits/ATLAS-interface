@@ -22,3 +22,11 @@ setInterval(updateClock, 1000);
 
 // Default state
 setStatus("STANDBY");
+// ATLAS ACTIVATION
+
+const activateButton = document.getElementById("activate-button");
+
+activateButton.addEventListener("click", () => {
+  setStatus("LISTENING");
+  activateButton.textContent = "LISTENING...";
+});

@@ -12,6 +12,7 @@ function setStatus(status) {
 
   statusElement.textContent = "SYSTEM " + status.toUpperCase();
   statusElement.className = status.toLowerCase();
+document.querySelector(".core").className = "core " + status.toLowerCase();
 }
 
 updateClock();

@@ -1,4 +1,5 @@
- const now = new Date();
+function updateClock() {
+  const now = new Date();
 
   const time = now.toLocaleTimeString("en-US", {
     hour12: false
@@ -12,7 +13,8 @@ function setStatus(status) {
 
   statusElement.textContent = "SYSTEM " + status.toUpperCase();
   statusElement.className = status.toLowerCase();
-document.querySelector(".core").className = "core " + status.toLowerCase();
+
+  document.querySelector(".core").className = "core " + status.toLowerCase();
 }
 
 updateClock();

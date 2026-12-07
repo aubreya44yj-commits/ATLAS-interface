@@ -22,11 +22,44 @@ setInterval(updateClock, 1000);
 
 // Default state
 setStatus("STANDBY");
-// ATLAS ACTIVATION
+// ATLAS VOICE INPUT
 
 const activateButton = document.getElementById("activate-button");
+const transcript = document.getElementById("transcript");
 
-activateButton.addEventListener("click", () => {
-  setStatus("LISTENING");
-  activateButton.textContent = "LISTENING...";
-});
+const SpeechRecognition =
+  window.SpeechRecognition || window.webkitSpeechRecognition;
+
+if (SpeechRecognition) {
+  const recognition = new SpeechRecognition();
+
+  recognition.lang = "en-US";
+  recognition.continuous = false;
+  recognition.interimResults = false;
+
+  activateButton.addEventListener("click", () => {
+    transcript.textContent = "VOICE INPUT: LISTENING...";
+    activateButton.textContent = "LISTENING...";
+    setStatus("LISTENING");
+    recognition.start();
+  });
+
+  recognition.onresult = (event) => {
+    const spokenText = event.results[0][0].transcript;
+    transcript.textContent = "YOU: " + spokenText;
+  };
+
+  recognition.onend = () => {
+    setStatus("STANDBY");
+    activateButton.textContent = "INITIALIZE ATLAS";
+  };
+
+  recognition.onerror = (event) => {
+    transcript.textContent = "VOICE ERROR: " + event.error;
+  };
+
+} else {
+  activateButton.addEventListener("click", () => {
+    transcript.textContent = "VOICE RECOGNITION NOT SUPPORTED";
+  });
+}

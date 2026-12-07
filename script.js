@@ -163,6 +163,14 @@ if (conversationHistory.length > 10) {
   isProcessing = false;
   setStatus("LISTENING");
   activateButton.textContent = "ATLAS ACTIVE";
+
+  setTimeout(() => {
+    try {
+      recognition.start();
+    } catch (error) {
+      console.log("ATLAS microphone restart pending.");
+    }
+  }, 500);
 };
 
       await audio.play();

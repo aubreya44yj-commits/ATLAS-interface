@@ -190,3 +190,24 @@ footer {
   background: radial-gradient(circle at 35% 30%, #e0eaff, #4d8dff 25%, #1754c9 60%, #03172d 100%);
   box-shadow: 0 0 35px #4d8dff, 0 0 85px #4d8dff;
 }
+/* ATLAS ACTIVATION BUTTON */
+
+#activate-button {
+  margin-top: 25px;
+  padding: 14px 32px;
+  background: rgba(0, 180, 255, 0.08);
+  border: 1px solid #36cfff;
+  border-radius: 4px;
+  color: #b9f5ff;
+  font-size: 11px;
+  letter-spacing: 3px;
+  cursor: pointer;
+  box-shadow: 0 0 15px rgba(0, 207, 255, 0.2);
+  transition: all 0.3s ease;
+}
+
+#activate-button:hover {
+  background: rgba(0, 180, 255, 0.2);
+  box-shadow: 0 0 25px #00cfff;
+  color: white;
+}

@@ -1,3 +1,4 @@
+
 function updateClock() {
   const now = new Date();
 
@@ -22,6 +23,7 @@ setInterval(updateClock, 1000);
 
 // Default state
 setStatus("STANDBY");
+
 // ATLAS VOICE INPUT
 
 const activateButton = document.getElementById("activate-button");
@@ -45,50 +47,88 @@ if (SpeechRecognition) {
   });
 
   recognition.onresult = async (event) => {
-  const spokenText = event.results[0][0].transcript;
+    const spokenText = event.results[0][0].transcript;
 
-  transcript.textContent = "YOU: " + spokenText;
+    transcript.textContent = "YOU: " + spokenText;
 
-  setStatus("THINKING");
-  activateButton.textContent = "ATLAS THINKING...";
+    setStatus("THINKING");
+    activateButton.textContent = "ATLAS THINKING...";
 
-  try {
-    const response = await fetch(
-      "https://atlas-brain.aubreya44yj.workers.dev",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          message: spokenText
-        })
+    try {
+      const response = await fetch(
+        "https://atlas-brain.aubreya44yj.workers.dev",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            message: spokenText
+          })
+        }
+      );
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || "Connection failed");
       }
-    );
 
-    const data = await response.json();
+      // DISPLAY ATLAS RESPONSE
+      transcript.textContent = "ATLAS: " + data.reply;
 
-    if (!response.ok) {
-      throw new Error(data.error || "Connection failed");
+      // GENERATE ATLAS VOICE
+      setStatus("SPEAKING");
+      activateButton.textContent = "ATLAS SPEAKING...";
+
+      const speechResponse = await fetch(
+        "https://atlas-brain.aubreya44yj.workers.dev",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            action: "speak",
+            text: data.reply
+          })
+        }
+      );
+
+      if (!speechResponse.ok) {
+        throw new Error("ATLAS voice generation failed.");
+      }
+
+      const audioBlob = await speechResponse.blob();
+      const audioUrl = URL.createObjectURL(audioBlob);
+      const audio = new Audio(audioUrl);
+
+      audio.onended = () => {
+        URL.revokeObjectURL(audioUrl);
+        setStatus("STANDBY");
+        activateButton.textContent = "INITIALIZE ATLAS";
+      };
+
+      await audio.play();
+
+    } catch (error) {
+      transcript.textContent = "ATLAS ERROR: " + error.message;
+      setStatus("STANDBY");
+      activateButton.textContent = "INITIALIZE ATLAS";
     }
-
-    transcript.textContent = "ATLAS: " + data.reply;
-
-  } catch (error) {
-    transcript.textContent = "ATLAS ERROR: " + error.message;
-  }
-
-  setStatus("STANDBY");
-  activateButton.textContent = "INITIALIZE ATLAS";
-};
+  };
 
   recognition.onend = () => {
-    setStatus("STANDBY");
-    activateButton.textContent = "INITIALIZE ATLAS";
+    if (document.getElementById("status").className === "listening") {
+      setStatus("STANDBY");
+      activateButton.textContent = "INITIALIZE ATLAS";
+    }
   };
 
   recognition.onerror = (event) => {
     transcript.textContent = "VOICE ERROR: " + event.error;
+    setStatus("STANDBY");
+    activateButton.textContent = "INITIALIZE ATLAS";
   };
 
 } else {

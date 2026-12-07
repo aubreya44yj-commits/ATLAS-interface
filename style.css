@@ -225,3 +225,67 @@ footer {
   text-align: center;
   text-shadow: 0 0 8px rgba(0, 207, 255, 0.4);
 }
+/* ATLAS HUD DASHBOARD */
+
+.dashboard {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  align-items: center;
+  gap: 35px;
+  width: 100%;
+  margin: 50px auto;
+}
+
+.hud-panel {
+  border: 1px solid rgba(0, 200, 255, 0.25);
+  background: rgba(0, 25, 45, 0.45);
+  padding: 22px;
+  min-width: 0;
+  box-shadow: 0 0 25px rgba(0, 180, 255, 0.08);
+}
+
+.hud-panel h2 {
+  color: #55dfff;
+  font-size: 13px;
+  letter-spacing: 3px;
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+.hud-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: #8bb9cc;
+  margin: 18px 0;
+}
+
+.hud-line span {
+  color: #48eaff;
+  text-align: right;
+}
+
+.left-panel {
+  border-left: 2px solid #28cfff;
+}
+
+.right-panel {
+  border-right: 2px solid #28cfff;
+}
+
+@media (max-width: 900px) {
+  .dashboard {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .core-section {
+    grid-row: 1;
+  }
+
+  .hud-panel {
+    width: 100%;
+  }
+}

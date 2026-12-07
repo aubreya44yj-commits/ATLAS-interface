@@ -13,7 +13,17 @@
       <div class="system-time" id="clock">00:00:00</div>
     </header>
 
-    <section class="core-section">
+    <section class="dashboard">
+
+  <aside class="hud-panel left-panel">
+    <h2>SYSTEM STATUS</h2>
+    <div class="hud-line">NEURAL CORE <span>ONLINE</span></div>
+    <div class="hud-line">MEMORY <span>ACTIVE</span></div>
+    <div class="hud-line">VOICE INPUT <span>STANDBY</span></div>
+    <div class="hud-line">CONNECTION <span>SECURE</span></div>
+  </aside>
+
+  <section class="core-section">
       <div class="core">
         <div class="ring ring-outer"></div>
         <div class="ring ring-middle"></div>
@@ -26,9 +36,19 @@
       <div id="status">SYSTEM STANDBY</div>
       <button id="activate-button">INITIALIZE ATLAS</button>
       <div id="transcript">VOICE INPUT: OFFLINE</div>
-    </section>
+      </section>
 
-    <footer>
+  <aside class="hud-panel right-panel">
+    <h2>PERSONAL DATA</h2>
+    <div class="hud-line">WEATHER <span>--</span></div>
+    <div class="hud-line">CALENDAR <span>--</span></div>
+    <div class="hud-line">REMINDERS <span>--</span></div>
+    <div class="hud-line">ACTIVITY <span>IDLE</span></div>
+  </aside>
+
+  </section>
+
+  <footer>
       <span>NEURAL CORE: ONLINE</span>
       <span>VOICE SYSTEM: STANDBY</span>
       <span>SECURE CONNECTION</span>

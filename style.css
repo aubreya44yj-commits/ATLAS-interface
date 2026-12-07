@@ -211,3 +211,17 @@ footer {
   box-shadow: 0 0 25px #00cfff;
   color: white;
 }
+/* VOICE TRANSCRIPT DISPLAY */
+
+#transcript {
+  margin-top: 22px;
+  min-height: 20px;
+  max-width: 500px;
+  width: 100%;
+  color: #70cfe8;
+  font-size: 11px;
+  letter-spacing: 2px;
+  line-height: 1.8;
+  text-align: center;
+  text-shadow: 0 0 8px rgba(0, 207, 255, 0.4);
+}

@@ -28,7 +28,9 @@ setStatus("STANDBY");
 
 const activateButton = document.getElementById("activate-button");
 const transcript = document.getElementById("transcript");
-const conversationHistory = [];
+const conversationHistory = JSON.parse(
+  localStorage.getItem("ATLAS_CONVERSATION") || "[]"
+);
 
 const SpeechRecognition =
   window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -88,6 +90,10 @@ conversationHistory.push({
 if (conversationHistory.length > 10) {
   conversationHistory.splice(0, conversationHistory.length - 10);
 }
+      localStorage.setItem(
+  "ATLAS_CONVERSATION",
+  JSON.stringify(conversationHistory)
+);
 
       // DISPLAY ATLAS RESPONSE
       transcript.textContent = "ATLAS: " + data.reply;

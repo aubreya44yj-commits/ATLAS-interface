@@ -87,12 +87,9 @@ if (!atlasAwake) {
     bootPrompt.textContent = "ACTIVATION COMMAND DETECTED";
     bootStatus.textContent = "INITIALIZING NEURAL CORE";
 
-    const bootSteps = [
-      "NEURAL CORE ONLINE",
-      "MEMORY CONNECTED",
-      "VOICE INTERFACE ACTIVE",
-      "SYSTEMS ONLINE"
-    ];
+  const bootSteps = [
+  "SYSTEMS ONLINE"
+];
 
     let step = 0;
 

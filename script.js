@@ -62,18 +62,62 @@ let manuallyStopped = false;
 
   recognition.start();
 });
+  
+const armButton = document.getElementById("atlas-arm-button");
+
+armButton.addEventListener("click", () => {
+  activateButton.click();
+  armButton.textContent = "MICROPHONE ACTIVE";
+});
 
   recognition.onresult = async (event) => {
     const spokenText =
       event.results[event.results.length - 1][0].transcript.trim();
 
-    if (!atlasAwake) {
-      if (spokenText.toLowerCase().includes("hey atlas")) {
-        atlasAwake = true;
-        transcript.textContent = "ATLAS: I'M LISTENING.";
-        setStatus("LISTENING");
+if (!atlasAwake) {
+  if (spokenText.toLowerCase().includes("atlas wake up")) {
+    atlasAwake = true;
+
+    transcript.textContent = "ATLAS: INITIALIZING SYSTEMS.";
+    setStatus("THINKING");
+
+    const bootStatus = document.querySelector(".boot-status");
+    const bootPrompt = document.querySelector(".boot-prompt");
+
+    bootPrompt.textContent = "ACTIVATION COMMAND DETECTED";
+    bootStatus.textContent = "INITIALIZING NEURAL CORE";
+
+    const bootSteps = [
+      "NEURAL CORE ONLINE",
+      "MEMORY CONNECTED",
+      "VOICE INTERFACE ACTIVE",
+      "SYSTEMS ONLINE"
+    ];
+
+    let step = 0;
+
+    function runBootSequence() {
+      if (step < bootSteps.length) {
+        bootStatus.textContent = bootSteps[step];
+        step++;
+        setTimeout(runBootSequence, 900);
+      } else {
+        bootPrompt.textContent = "GOOD AFTERNOON. HOW MAY I ASSIST?";
+        setTimeout(() => {
+          document.getElementById("atlas-boot-screen")
+            .classList.add("boot-complete");
+
+          setStatus("LISTENING");
+          transcript.textContent = "ATLAS: I'M LISTENING.";
+        }, 1200);
       }
-      return;
+    }
+
+    setTimeout(runBootSequence, 900);
+  }
+  return;
+}
+
     }
 
     if (spokenText.toLowerCase().includes("stand down")) {

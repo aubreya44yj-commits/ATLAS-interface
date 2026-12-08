@@ -530,3 +530,45 @@ footer {
     opacity: 0;
   }
 }
+/* ATLAS ACTIVITY FEED */
+
+.activity-panel {
+  position: absolute;
+  left: 50%;
+  bottom: 25px;
+  transform: translateX(-50%);
+  width: 55%;
+  min-height: 130px;
+  max-height: 190px;
+  overflow-y: auto;
+  z-index: 5;
+}
+
+.activity-panel h2 {
+  margin-bottom: 15px;
+  color: #65eaff;
+  letter-spacing: 4px;
+  font-size: 13px;
+}
+
+#activity-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.activity-entry {
+  display: flex;
+  gap: 15px;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.activity-time {
+  color: #42e6a4;
+  white-space: nowrap;
+}
+
+.activity-message {
+  color: #77b8cc;
+}

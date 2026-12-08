@@ -458,10 +458,10 @@ footer {
   opacity: 1;
   visibility: visible;
   transition:
-  opacity 1.4s ease,
-  visibility 1.4s ease,
-  transform 1.4s cubic-bezier(0.16, 1, 0.3, 1),
-  filter 1.4s ease;
+  opacity 1.5s ease,
+  visibility 1.5s ease,
+  transform 1.5s cubic-bezier(0.16, 1, 0.3, 1),
+  filter 1.5s ease;
 }
 
 
@@ -469,14 +469,14 @@ footer {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transform: scale(1.12);
-  filter: brightness(2.5) blur(8px);
+  transform: scale(1.25);
+  filter: brightness(3.5) blur(8px);
 }
 
 /* ATLAS CORE POWER-UP */
 
 #atlas-boot-screen.booting .boot-orb {
-  animation: corePowerUp 1.2s ease-in-out forwards;
+  animation: corePowerUp 2.3s ease-in-out forwards;
 }
 
 @keyframes corePowerUp {
@@ -498,5 +498,35 @@ footer {
     box-shadow: 0 0 45px #16cfff,
       0 0 75px #087bba,
       inset 0 0 35px #36dfff;
+  }
+}
+/* ATLAS CORE ENERGY WAVE */
+
+.boot-orb {
+  position: relative;
+}
+
+.boot-orb::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border: 2px solid #65eaff;
+  border-radius: 50%;
+  opacity: 0;
+}
+
+#atlas-boot-screen.booting .boot-orb::after {
+  animation: energyWave 1.8s ease-out forwards;
+}
+
+@keyframes energyWave {
+  0% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+
+  100% {
+    transform: scale(5);
+    opacity: 0;
   }
 }

@@ -457,11 +457,46 @@ footer {
 #atlas-boot-screen {
   opacity: 1;
   visibility: visible;
-  transition: opacity 1.2s ease, visibility 1.2s ease;
+  transition:
+  opacity 1.4s ease,
+  visibility 1.4s ease,
+  transform 1.4s cubic-bezier(0.16, 1, 0.3, 1),
+  filter 1.4s ease;
 }
+
 
 #atlas-boot-screen.boot-complete {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
+  transform: scale(1.12);
+  filter: brightness(2.5) blur(8px);
+}
+
+/* ATLAS CORE POWER-UP */
+
+#atlas-boot-screen.booting .boot-orb {
+  animation: corePowerUp 1.2s ease-in-out forwards;
+}
+
+@keyframes corePowerUp {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 20px #16cfff,
+      inset 0 0 25px #087bba;
+  }
+
+  50% {
+    transform: scale(1.3);
+    box-shadow: 0 0 65px #16cfff,
+      0 0 110px #087bba,
+      inset 0 0 45px #36dfff;
+  }
+
+  100% {
+    transform: scale(1.12);
+    box-shadow: 0 0 45px #16cfff,
+      0 0 75px #087bba,
+      inset 0 0 35px #36dfff;
+  }
 }

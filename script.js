@@ -118,8 +118,6 @@ if (!atlasAwake) {
   return;
 }
 
-    }
-
     if (spokenText.toLowerCase().includes("stand down")) {
       atlasAwake = false;
       transcript.textContent = 'ATLAS: STANDING BY. SAY "HEY ATLAS" TO REACTIVATE.';

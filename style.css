@@ -451,3 +451,17 @@ footer {
       inset 0 0 35px #087bba;
   }
 }
+
+/* ATLAS BOOT COMPLETE */
+
+#atlas-boot-screen {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 1.2s ease, visibility 1.2s ease;
+}
+
+#atlas-boot-screen.boot-complete {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}

@@ -77,6 +77,8 @@ armButton.addEventListener("click", () => {
 if (!atlasAwake) {
   if (spokenText.toLowerCase().includes("atlas wake up")) {
     atlasAwake = true;
+    document.getElementById("atlas-boot-screen")
+  .classList.add("booting");
 
     transcript.textContent = "ATLAS: INITIALIZING SYSTEMS.";
     setStatus("THINKING");
@@ -97,7 +99,7 @@ if (!atlasAwake) {
       if (step < bootSteps.length) {
         bootStatus.textContent = bootSteps[step];
         step++;
-        setTimeout(runBootSequence, 900);
+        setTimeout(runBootSequence, 250);
       } else {
         bootPrompt.textContent = "GOOD AFTERNOON. HOW MAY I ASSIST?";
         setTimeout(() => {
@@ -106,11 +108,11 @@ if (!atlasAwake) {
 
           setStatus("LISTENING");
           transcript.textContent = "ATLAS: I'M LISTENING.";
-        }, 1200);
+        }, 300);
       }
     }
 
-    setTimeout(runBootSequence, 900);
+    setTimeout(runBootSequence, 250);
   }
   return;
 }

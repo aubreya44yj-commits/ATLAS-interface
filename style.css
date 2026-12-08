@@ -534,8 +534,8 @@ footer {
 
 .activity-panel {
   position: absolute;
-  left: 50%;
-  bottom: -150px;
+right: 25px;
+top: 115px;
   transform: translateX(-50%);
   width: 55%;
   min-height: 130px;

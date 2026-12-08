@@ -99,7 +99,7 @@ if (!atlasAwake) {
       if (step < bootSteps.length) {
         bootStatus.textContent = bootSteps[step];
         step++;
-        setTimeout(runBootSequence, 250);
+        setTimeout(runBootSequence, 1200);
       } else {
         bootPrompt.textContent = "GOOD AFTERNOON. HOW MAY I ASSIST?";
         setTimeout(() => {
@@ -108,11 +108,11 @@ if (!atlasAwake) {
 
           setStatus("LISTENING");
           transcript.textContent = "ATLAS: I'M LISTENING.";
-        }, 300);
+        }, 1200);
       }
     }
 
-    setTimeout(runBootSequence, 250);
+    setTimeout(runBootSequence, 500);
   }
   return;
 }

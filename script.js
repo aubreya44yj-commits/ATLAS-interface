@@ -23,6 +23,34 @@ function setStatus(status) {
   voiceStatus.textContent =
   status.toLowerCase() === "listening" ? "LISTENING" : "STANDBY";
 }
+function logActivity(message) {
+  const feed = document.getElementById("activity-feed");
+
+  if (!feed) return;
+
+  const entry = document.createElement("div");
+  entry.className = "activity-entry";
+
+  const time = document.createElement("span");
+  time.className = "activity-time";
+  time.textContent = new Date().toLocaleTimeString("en-US", {
+    hour12: false
+  });
+
+  const text = document.createElement("span");
+  text.className = "activity-message";
+  text.textContent = message;
+
+  entry.appendChild(time);
+  entry.appendChild(text);
+
+  feed.prepend(entry);
+
+  while (feed.children.length > 8) {
+    feed.removeChild(feed.lastChild);
+  }
+}
+logActivity("ATLAS INTERFACE INITIALIZED");
 
 updateClock();
 setInterval(updateClock, 1000);
@@ -77,6 +105,7 @@ armButton.addEventListener("click", () => {
 if (!atlasAwake) {
   if (spokenText.toLowerCase().includes("atlas wake up")) {
     atlasAwake = true;
+    logActivity("ATLAS WAKE-UP SEQUENCE INITIATED");
     document.getElementById("atlas-boot-screen")
   .classList.add("booting");
 
@@ -108,6 +137,7 @@ if (!atlasAwake) {
 
           setStatus("LISTENING");
           transcript.textContent = "ATLAS: I'M LISTENING.";
+          logActivity("ATLAS SYSTEMS ONLINE — LISTENING");
         }, 1200);
       }
     }
@@ -119,12 +149,14 @@ if (!atlasAwake) {
 
     if (spokenText.toLowerCase().includes("stand down")) {
       atlasAwake = false;
+      logActivity("ATLAS ENTERING DORMANT MODE");
       transcript.textContent = 'ATLAS: STANDING BY. SAY "HEY ATLAS" TO REACTIVATE.';
       setStatus("STANDBY");
       return;
     }
 
     transcript.textContent = "YOU: " + spokenText;
+    logActivity("VOICE COMMAND RECEIVED: " + spokenText);
     isProcessing = true;
     recognition.stop();
 
@@ -160,6 +192,7 @@ conversationHistory.push({
   role: "assistant",
   content: data.reply
 });
+      logActivity("RESPONSE GENERATED SUCCESSFULLY");
 
 if (conversationHistory.length > 10) {
   conversationHistory.splice(0, conversationHistory.length - 10);

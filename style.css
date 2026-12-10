@@ -264,7 +264,7 @@ footer {
 
 .hud-line span {
   color: #48eaff;
-  text-align: right;
+  text-align: ;
 }
 
 .left-panel {
@@ -534,11 +534,12 @@ footer {
 
 .activity-panel {
   position: absolute;
-right: 25px;
+right: 36px;
+width: 305px;
+box-sizing: border-box;
 top: 115px;
 left: auto;
 bottom: auto;
-width: 305px;
 transform: none;
   min-height: 130px;
   max-height: 190px;

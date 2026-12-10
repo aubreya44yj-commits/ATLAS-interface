@@ -536,8 +536,10 @@ footer {
   position: absolute;
 right: 25px;
 top: 115px;
-  transform: translateX(-50%);
-  width: 55%;
+left: auto;
+bottom: auto;
+width: 305px;
+transform: none;
   min-height: 130px;
   max-height: 190px;
   overflow-y: auto;

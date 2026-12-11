@@ -50,6 +50,43 @@ function logActivity(message) {
     feed.removeChild(feed.lastChild);
   }
 }
+// ATLAS SYSTEM DIAGNOSTICS
+
+function updateDiagnostics() {
+  const network = document.getElementById("diag-network");
+  const voice = document.getElementById("diag-voice");
+  const memory = document.getElementById("diag-memory");
+  const core = document.getElementById("diag-core");
+  const time = document.getElementById("diag-time");
+
+  if (network) {
+    network.textContent = navigator.onLine ? "CONNECTED" : "OFFLINE";
+  }
+
+  if (voice) {
+    voice.textContent = "STANDBY";
+  }
+
+  if (memory) {
+    memory.textContent = Array.isArray(conversationHistory)
+      ? "ONLINE"
+      : "UNAVAILABLE";
+  }
+
+  if (core) {
+    core.textContent = "ONLINE";
+  }
+
+  if (time) {
+    time.textContent = new Date().toLocaleTimeString("en-US", {
+      hour12: false
+    });
+  }
+}
+
+updateDiagnostics();
+setInterval(updateDiagnostics, 5000);
+
 logActivity("ATLAS INTERFACE INITIALIZED");
 
 updateClock();

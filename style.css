@@ -575,3 +575,48 @@ transform: none;
 .activity-message {
   color: #77b8cc;
 }
+/* ATLAS SYSTEM DIAGNOSTICS */
+
+.diagnostics-panel {
+  position: absolute;
+  right: 36px;
+  top: 335px;
+  width: 305px;
+  min-height: 175px;
+  z-index: 5;
+}
+
+.diagnostics-panel h2 {
+  margin-bottom: 16px;
+  color: #65eaff;
+  letter-spacing: 4px;
+  font-size: 13px;
+}
+
+.diagnostic-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 13px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #77b8cc;
+}
+
+.diag-value {
+  color: #42e6a4;
+  font-weight: bold;
+}
+
+.diagnostic-footer {
+  margin-top: 17px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(101, 234, 255, 0.15);
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: #568b9c;
+}
+
+#diag-time {
+  color: #42e6a4;
+}

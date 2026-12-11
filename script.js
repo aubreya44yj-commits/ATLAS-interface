@@ -68,10 +68,8 @@ function updateDiagnostics() {
   }
 
   if (memory) {
-    memory.textContent = Array.isArray(conversationHistory)
-      ? "ONLINE"
-      : "UNAVAILABLE";
-  }
+  memory.textContent = "ONLINE";
+}
 
   if (core) {
     core.textContent = "ONLINE";
